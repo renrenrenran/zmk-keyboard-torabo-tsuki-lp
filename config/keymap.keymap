@@ -3,6 +3,7 @@
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/pointing.h>
+#include <input/processors.dtsi>
 
 #if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 #include <behaviors/hires_dial.dtsi>
@@ -86,12 +87,22 @@
 
 #if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &{/keymap/layer_0} {
-    sensor-bindings = <&hires_dial_scroll 20 1>;
+    sensor-bindings = <&hires_dial_scroll 10 1>;
 };
 
 &{/keymap/layer_1} {
 /* 縦スクロール（hires_dial_scroll）から横スクロール（hires_dial_hscroll）に変更 */
     sensor-bindings = <&hires_dial_hscroll 10 1>;
+};
+
+/* 縦スクロールの向きを反転 */
+&hires_dial_scroll_listener {
+    input-processors = <&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>;
+};
+
+/* 横スクロールも反転したい場合のみ、以下の3行を追加 */
+&hires_dial_hscroll_listener {
+    input-processors = <&zip_scroll_transform INPUT_TRANSFORM_X_INVERT>;
 };
 
 &{/keymap/layer_2} {
@@ -101,9 +112,5 @@
 &{/keymap/layer_3} {
     /* Quarter-speed Radial Controller motion: output/input = 1/4. */
     sensor-bindings = <&hires_dial_radial_controller 4 1>;
-};
-
-&hires_dial_scroll {
-    invert;
 };
 #endif
