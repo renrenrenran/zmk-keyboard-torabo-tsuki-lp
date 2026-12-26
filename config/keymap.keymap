@@ -102,4 +102,8 @@
     /* Quarter-speed Radial Controller motion: output/input = 1/4. */
     sensor-bindings = <&hires_dial_radial_controller 4 1>;
 };
+
+&hires_dial_scroll {
+    invert;
+};
 #endif
