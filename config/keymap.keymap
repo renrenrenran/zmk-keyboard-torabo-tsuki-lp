@@ -96,12 +96,12 @@
 };
 
 /* 縦スクロールの向きを反転 */
-&hires_dial_scroll_listener {
+&{/hires_dial_scroll_listener} {
     input-processors = <&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>;
 };
 
 /* 横スクロールも反転したい場合のみ、以下の3行を追加 */
-&hires_dial_hscroll_listener {
+&{/hires_dial_hscroll_listener} {
     input-processors = <&zip_scroll_transform INPUT_TRANSFORM_X_INVERT>;
 };
 
